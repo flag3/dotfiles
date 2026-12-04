@@ -52,4 +52,5 @@ packages:
   - name: tree-sitter/tree-sitter@v0.27.2
   - name: typst/typst@v0.15.1
   - name: uber-go/mock@v0.6.0
+  - name: x.ai/cli/grok@1.0.100
   - name: xo/usql@v0.21.6
