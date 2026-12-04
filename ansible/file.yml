@@ -59,6 +59,8 @@
       dest: .config/nvim/init.lua
     - src: .config/nvim/lua
       dest: .config/nvim/lua
+    - src: .config/rex
+      dest: .config/rex
     - src: .config/tmux
       dest: .config/tmux
     - src: .czrc
