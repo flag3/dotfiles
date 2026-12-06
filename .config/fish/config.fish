@@ -41,11 +41,6 @@ if test -d $ANDROID_HOME
     fish_add_path -a $ANDROID_HOME/emulator $ANDROID_HOME/tools $ANDROID_HOME/platform-tools
 end
 
-# React Native editor
-if type -q subl
-    set -gx REACT_EDITOR subl
-end
-
 # Java
 set -l android_java_home /Applications/Android\ Studio.app/Contents/jbr/Contents/Home
 if test -x $android_java_home/bin/java
