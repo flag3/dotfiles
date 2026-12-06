@@ -21,23 +21,12 @@ alias c claude
 alias claude-yolo "claude --dangerously-skip-permissions"
 alias pn pnpm
 alias cz chezmoi
-command -qv nvim && alias vim nvim
 
 set -gx EDITOR nvim
 
 fish_add_path -g ~/bin ~/.local/bin
 
 set -l root_path (dirname (status --current-filename))
-
-if type -q eza
-    alias ll "eza -l -g --icons=auto"
-    alias lla "ll -a"
-end
-
-if type -q bat
-    alias bat "bat --theme \"Solarized (light)\""
-    alias less bat
-end
 
 # Homebrew
 set -l homebrew_prefix /opt/homebrew
@@ -127,6 +116,18 @@ end
 set -l lean_path $HOME/.elan
 if test -d $lean_path
     fish_add_path -g $lean_path/bin
+end
+
+command -qv nvim && alias vim nvim
+
+if type -q eza
+    alias ll "eza -l -g --icons=auto"
+    alias lla "ll -a"
+end
+
+if type -q bat
+    alias bat "bat --theme \"Solarized (light)\""
+    alias less bat
 end
 
 set -l local_config $root_path/config-local.fish
