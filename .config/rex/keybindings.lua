@@ -44,6 +44,7 @@ rex.bind("ctrl+t>shift+h", "pane.resize", { direction = "left" })
 rex.bind("ctrl+t>shift+j", "pane.resize", { direction = "down" })
 rex.bind("ctrl+t>shift+k", "pane.resize", { direction = "up" })
 rex.bind("ctrl+t>shift+l", "pane.resize", { direction = "right" })
+rex.bind("ctrl+t>=", "pane.balance")
 
 rex.bind("ctrl+t>e", "pane.close_others")
 rex.bind("ctrl+t>z", "pane.zoom")
