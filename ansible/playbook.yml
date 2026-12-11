@@ -50,6 +50,3 @@
     - import_tasks: mas.yml
       tags:
         - mas
-    - import_tasks: git.yml
-      tags:
-        - git
