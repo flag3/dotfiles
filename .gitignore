@@ -16,6 +16,7 @@ Gemfile.lock
 node_modules
 
 .env*
+!.env.tpl
 *.bak
 
 # Vim/Neovim
