@@ -2,7 +2,7 @@
   "title": "Rex",
   "rules": [
     {
-      "description": "Rex: ctrl + j switches AquaSKK to hiragana unless already in kana mode",
+      "description": "Rex: ctrl + j switches AquaSKK to hiragana, or sends shift+return (newline) in hiragana mode",
       "manipulators": [
         {
           "type": "basic",
@@ -29,6 +29,35 @@
               "input_sources": [
                 {
                   "input_source_id": "^jp\\.sourceforge\\.inputmethod\\.aquaskk\\.(Hiragana|Katakana|HalfWidthKana)$"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "j",
+            "modifiers": {
+              "mandatory": ["control"]
+            }
+          },
+          "to": [
+            {
+              "key_code": "return_or_enter",
+              "modifiers": ["shift"]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": ["^com\\.superlogical\\.rex$"]
+            },
+            {
+              "type": "input_source_if",
+              "input_sources": [
+                {
+                  "input_source_id": "^jp\\.sourceforge\\.inputmethod\\.aquaskk\\.Hiragana$"
                 }
               ]
             }
