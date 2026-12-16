@@ -10,7 +10,7 @@
             "key_code": "open_bracket",
             "modifiers": {
               "mandatory": ["control"],
-              "optional": ["any"]
+              "optional": []
             }
           },
           "to": [
