@@ -4,17 +4,7 @@
     path: ~/{{ item }}
     mode: 0700
   loop:
-    - .config/aquaproj-aqua
-    - .config/fish/completions
-    - .config/fish/conf.d
-    - .config/fish/functions
-    - .config/ghostty
-    - .config/git
-    - .config/gwq
-    - .config/herdr
-    - .config/lazygit
-    - .config/mise
-    - .config/nvim
+    - .config
     - .local/share
     - .ssh
     - bin
@@ -27,36 +17,26 @@
     force: true
     follow: false
   loop:
-    - src: .config/aquaproj-aqua/aqua.yaml
-      dest: .config/aquaproj-aqua/aqua.yaml
-    - src: .config/fish/conf.d/tide.fish
-      dest: .config/fish/conf.d/tide.fish
-    - src: .config/fish/config.fish
-      dest: .config/fish/config.fish
-    - src: .config/ghostty/config
-      dest: .config/ghostty/config
-    - src: .config/git/aliases.gitconfig
-      dest: .config/git/aliases.gitconfig
-    - src: .config/git/delta.gitconfig
-      dest: .config/git/delta.gitconfig
-    - src: .config/git/ghq.gitconfig
-      dest: .config/git/ghq.gitconfig
-    - src: .config/gwq/config.toml
-      dest: .config/gwq/config.toml
-    - src: .config/herdr/config.toml
-      dest: .config/herdr/config.toml
+    - src: .config/aquaproj-aqua
+      dest: .config/aquaproj-aqua
+    - src: .config/fish
+      dest: .config/fish
+    - src: .config/ghostty
+      dest: .config/ghostty
+    - src: .config/git
+      dest: .config/git
+    - src: .config/gwq
+      dest: .config/gwq
+    - src: .config/herdr
+      dest: .config/herdr
     - src: .config/karabiner
       dest: .config/karabiner
-    - src: .config/lazygit/config.yml
-      dest: .config/lazygit/config.yml
-    - src: .config/mise/config.toml
-      dest: .config/mise/config.toml
-    - src: .config/nvim/after
-      dest: .config/nvim/after
-    - src: .config/nvim/init.lua
-      dest: .config/nvim/init.lua
-    - src: .config/nvim/lua
-      dest: .config/nvim/lua
+    - src: .config/lazygit
+      dest: .config/lazygit
+    - src: .config/mise
+      dest: .config/mise
+    - src: .config/nvim
+      dest: .config/nvim
     - src: .config/rex
       dest: .config/rex
     - src: .config/tmux
@@ -77,14 +57,3 @@
       dest: bin/ide
     - src: .ssh/config
       dest: .ssh/config
-
-- name: link fish completions and functions
-  file:
-    state: link
-    src: "{{ item }}"
-    dest: ~/.config/fish/{{ item | dirname | basename }}/{{ item | basename }}
-    force: true
-    follow: false
-  with_fileglob:
-    - "{{ playbook_dir }}/../.config/fish/completions/*"
-    - "{{ playbook_dir }}/../.config/fish/functions/*"
