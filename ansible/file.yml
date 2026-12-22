@@ -7,6 +7,7 @@
     - .config
     - .local/share
     - .ssh
+    - Library/Application Support/AquaSKK
     - bin
 
 - name: link files
@@ -19,6 +20,8 @@
   loop:
     - src: .config/aquaproj-aqua
       dest: .config/aquaproj-aqua
+    - src: .config/aquaskk/keymap.conf
+      dest: Library/Application Support/AquaSKK/keymap.conf
     - src: .config/fish
       dest: .config/fish
     - src: .config/ghostty
