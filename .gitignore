@@ -51,6 +51,9 @@ Pods/
 # Neovim local plugins
 .config/nvim/lua/user/plugins/local.lua
 
+# Karabiner
+.config/karabiner/automatic_backups/
+
 # Tmux
 .config/tmux/plugins
 

@@ -12,7 +12,6 @@
     - .config/git
     - .config/gwq
     - .config/herdr
-    - .config/karabiner/assets
     - .config/lazygit
     - .config/mise
     - .config/nvim
@@ -47,7 +46,7 @@
     - src: .config/herdr/config.toml
       dest: .config/herdr/config.toml
     - src: .config/karabiner
-      dest: .config/karabiner/assets/complex_modifications
+      dest: .config/karabiner
     - src: .config/lazygit/config.yml
       dest: .config/lazygit/config.yml
     - src: .config/mise/config.toml
