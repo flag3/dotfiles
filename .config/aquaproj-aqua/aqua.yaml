@@ -5,7 +5,7 @@ packages:
   - name: 1password/cli@v2.30.3
   - name: abice/go-enum@v0.9.5
   - name: amacneil/dbmate@v2.38.2
-  - name: anthropics/claude-code@v2.1.336
+  - name: anthropics/claude-code@v2.1.354
   - name: authzed/zed@v1.2.1
   - name: aws/aws-cli@2.43.2
   - name: aws/session-manager-plugin@1.2.896.0
