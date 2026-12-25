@@ -4,3 +4,10 @@
     chdir: ~/
   register: result
   changed_when: result.stderr is search('installed [1-9]')
+
+- name: upgrade mise tools
+  command: mise upgrade
+  args:
+    chdir: ~/
+  register: result
+  changed_when: result.stderr is search('installed [1-9]')
