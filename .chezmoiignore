@@ -5,6 +5,8 @@ Brewfile
 Brewfile.personal
 apt-packages.txt
 npm-packages.txt
+scoop.json
+winget.json
 
 {{- if not .personal }}
 .latexmkrc
@@ -15,4 +17,13 @@ npm-packages.txt
 .config/rex
 .local/share/fish
 Library
+{{- end }}
+{{- if eq .chezmoi.os "windows" }}
+.config/fish
+.config/herdr
+.config/tmux
+bin
+{{- else }}
+.config/powershell
+AppData
 {{- end }}

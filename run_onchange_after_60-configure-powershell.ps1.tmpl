@@ -1,0 +1,26 @@
+{{- if eq .chezmoi.os "windows" -}}
+$ErrorActionPreference = "Stop"
+
+# winget has just installed pwsh, so this process has a stale PATH
+$separator = [IO.Path]::PathSeparator
+$env:PATH = @([Environment]::GetEnvironmentVariable("Path", "User"), [Environment]::GetEnvironmentVariable("Path", "Machine"), $env:PATH) -join $separator
+
+# This script runs in Windows PowerShell, whose modules and $PROFILE are not those of pwsh
+pwsh -NoLogo -NoProfile -Command {
+    $ErrorActionPreference = "Stop"
+
+    foreach ($module in "posh-git", "PSFzf", "Terminal-Icons", "z") {
+        if (-not (Get-Module -ListAvailable $module)) {
+            # z replaces cd, pushd and popd, which Install-Module refuses without -AllowClobber
+            Install-Module $module -Scope CurrentUser -Force -AllowClobber
+        }
+    }
+
+    $line = '. "$HOME/.config/powershell/user_profile.ps1"'
+    if (-not (Test-Path $PROFILE)) { New-Item $PROFILE -ItemType File -Force | Out-Null }
+    if (-not (Select-String -Path $PROFILE -Pattern $line -SimpleMatch -Quiet)) {
+        Add-Content $PROFILE "`n$line"
+    }
+}
+if ($LASTEXITCODE -ne 0) { throw "PowerShell setup failed ($LASTEXITCODE)" }
+{{- end }}

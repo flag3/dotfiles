@@ -1,0 +1,7 @@
+{{- if eq .chezmoi.os "windows" -}}
+# winget.json hash: {{ include "winget.json" | sha256sum }}
+$ErrorActionPreference = "Stop"
+
+winget import --import-file "$env:CHEZMOI_SOURCE_DIR/winget.json" --accept-package-agreements --accept-source-agreements --no-upgrade
+if ($LASTEXITCODE -ne 0) { Write-Warning "winget import reported a problem ($LASTEXITCODE); see the output above" }
+{{- end }}

@@ -1,0 +1,13 @@
+{
+  "buckets": [
+    { "Name": "main", "Source": "https://github.com/ScoopInstaller/Main" },
+    { "Name": "nerd-fonts", "Source": "https://github.com/matthewjberger/scoop-nerd-fonts" }
+  ],
+  "apps": [
+    { "Name": "curl", "Source": "main" },
+    { "Name": "gcc", "Source": "main" },
+    { "Name": "Hack-NF", "Source": "nerd-fonts" },
+    { "Name": "mise", "Source": "main" },
+    { "Name": "sudo", "Source": "main" }
+  ]
+}

@@ -10,3 +10,10 @@ name = {{ $name | quote }}
 email = {{ $email | quote }}
 githubUser = {{ $githubUser | quote }}
 personal = {{ $personal }}
+{{- if eq .chezmoi.os "windows" }}
+
+# The default interpreter, pwsh, is not part of Windows
+[interpreters.ps1]
+command = "powershell"
+args = ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File"]
+{{- end }}

@@ -1,0 +1,31 @@
+{{- if eq .chezmoi.os "windows" -}}
+# scoop.json hash: {{ include "scoop.json" | sha256sum }}
+$ErrorActionPreference = "Stop"
+
+# winget has just installed Git, which Scoop needs for buckets, so this process has a stale PATH
+function Update-ProcessPath {
+    $separator = [IO.Path]::PathSeparator
+    $env:PATH = @([Environment]::GetEnvironmentVariable("Path", "User"), [Environment]::GetEnvironmentVariable("Path", "Machine"), $env:PATH) -join $separator
+}
+Update-ProcessPath
+
+if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
+    # Run as a file in its own process: under iex, a failed install would end this script without an error
+    $installer = Join-Path ([IO.Path]::GetTempPath()) "install-scoop.ps1"
+    Invoke-WebRequest "https://get.scoop.sh" -OutFile $installer -UseBasicParsing
+    powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -File $installer
+    $exitCode = $LASTEXITCODE
+    Remove-Item $installer
+    if ($exitCode -ne 0) { throw "Scoop installation failed ($exitCode)" }
+    Update-ProcessPath
+}
+
+$scoopfile = "$env:CHEZMOI_SOURCE_DIR/scoop.json"
+scoop.cmd import $scoopfile
+
+# Scoop exits with 0 even when an app fails, but writes (scoop-)install.json only on success
+foreach ($app in (Get-Content $scoopfile -Raw | ConvertFrom-Json).apps) {
+    $installed = Join-Path "$(scoop.cmd prefix $app.Name)" "*install.json"
+    if (-not (Test-Path $installed)) { throw "scoop failed to install $($app.Name)" }
+}
+{{- end }}

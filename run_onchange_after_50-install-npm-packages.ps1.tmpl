@@ -1,0 +1,12 @@
+{{- if eq .chezmoi.os "windows" -}}
+# npm-packages.txt hash: {{ include "npm-packages.txt" | sha256sum }}
+$ErrorActionPreference = "Stop"
+
+$separator = [IO.Path]::PathSeparator
+$env:PATH = @([Environment]::GetEnvironmentVariable("Path", "User"), [Environment]::GetEnvironmentVariable("Path", "Machine"), $env:PATH) -join $separator
+
+Set-Location $HOME
+$packages = Get-Content "$env:CHEZMOI_SOURCE_DIR/npm-packages.txt" | Where-Object { $_ }
+npm install -g @packages
+if ($LASTEXITCODE -ne 0) { throw "npm install failed ($LASTEXITCODE)" }
+{{- end }}

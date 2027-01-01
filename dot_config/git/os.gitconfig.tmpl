@@ -1,4 +1,15 @@
+{{- $isWSL := and (eq .chezmoi.os "linux") (contains "microsoft" (lower (dig "osrelease" "" .chezmoi.kernel))) -}}
 [gpg "ssh"]
 {{- if eq .chezmoi.os "darwin" }}
 	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+{{- else if eq .chezmoi.os "windows" }}
+	program = {{ .chezmoi.homeDir | replace "\\" "/" }}/AppData/Local/Microsoft/WindowsApps/op-ssh-sign.exe
+
+[core]
+	sshCommand = C:/Windows/System32/OpenSSH/ssh.exe
+{{- else if $isWSL }}
+	program = op-ssh-sign-wsl.exe
+
+[core]
+	sshCommand = ssh.exe
 {{- end }}

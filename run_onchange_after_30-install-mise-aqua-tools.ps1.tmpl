@@ -1,0 +1,37 @@
+{{- if eq .chezmoi.os "windows" -}}
+# mise hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+# aqua hash: {{ include "dot_config/aquaproj-aqua/aqua.yaml" | sha256sum }}
+$ErrorActionPreference = "Stop"
+
+# Make Neovim, lazygit and others read ~/.config as on macOS and Linux
+$userEnv = @{
+    XDG_CONFIG_HOME    = Join-Path $HOME ".config"
+    AQUA_GLOBAL_CONFIG = Join-Path $HOME ".config/aquaproj-aqua/aqua.yaml"
+    EDITOR             = "nvim"
+}
+foreach ($name in $userEnv.Keys) {
+    [Environment]::SetEnvironmentVariable($name, $userEnv[$name], "User")
+    Set-Item "env:$name" $userEnv[$name]
+}
+
+$toolDirs = @(
+    (Join-Path $env:LOCALAPPDATA "mise/shims"),
+    (Join-Path $env:LOCALAPPDATA "aquaproj-aqua/bin"),
+    (Join-Path $HOME ".npm")
+) | ForEach-Object { [IO.Path]::GetFullPath($_) }
+$userPath = @([Environment]::GetEnvironmentVariable("Path", "User") -split ";" | Where-Object { $_ })
+$newPath = @($toolDirs | Where-Object { $userPath -notcontains $_ }) + $userPath
+[Environment]::SetEnvironmentVariable("Path", ($newPath -join ";"), "User")
+
+# Scoop has just installed mise, so this process has a stale PATH
+$separator = [IO.Path]::PathSeparator
+$env:PATH = (@($newPath) + [Environment]::GetEnvironmentVariable("Path", "Machine") + $env:PATH) -join $separator
+
+Set-Location $HOME
+mise install
+if ($LASTEXITCODE -ne 0) { throw "mise install failed ($LASTEXITCODE)" }
+
+Set-Location (Join-Path $HOME ".config/aquaproj-aqua")
+aqua i -l
+if ($LASTEXITCODE -ne 0) { throw "aqua i -l failed ($LASTEXITCODE)" }
+{{- end }}
