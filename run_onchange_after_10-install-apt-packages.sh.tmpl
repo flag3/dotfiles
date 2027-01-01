@@ -1,0 +1,16 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+# apt-packages.txt hash: {{ include "apt-packages.txt" | sha256sum }}
+set -euo pipefail
+
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl
+
+# https://mise.jdx.dev/installing-mise.html#apt
+sudo install -dm 0755 /etc/apt/keyrings
+curl -fsSL https://mise.jdx.dev/gpg-key.pub | sudo tee /etc/apt/keyrings/mise.asc >/dev/null
+echo "deb [signed-by=/etc/apt/keyrings/mise.asc] https://mise.jdx.dev/deb stable main" | sudo tee /etc/apt/sources.list.d/mise.list >/dev/null
+
+sudo apt-get update
+xargs sudo DEBIAN_FRONTEND=noninteractive apt-get install -y < "$CHEZMOI_SOURCE_DIR/apt-packages.txt"
+{{- end }}

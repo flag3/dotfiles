@@ -1,0 +1,10 @@
+{{- if ne .chezmoi.os "windows" }}
+{{- /* Archives, not git clones: ~/.gitconfig rewrites GitHub URLs to SSH, which fails before 1Password is set up. */}}
+{{- range list "tpm" "tmux-pain-control" }}
+[".config/tmux/plugins/{{ . }}"]
+    type = "archive"
+    url = "https://github.com/tmux-plugins/{{ . }}/archive/refs/heads/master.tar.gz"
+    stripComponents = 1
+    refreshPeriod = "168h"
+{{- end }}
+{{- end }}

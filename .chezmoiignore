@@ -1,0 +1,18 @@
+# Repository files that are not deployed to ~
+README.md
+SKK-JISYO.latex.utf8
+Brewfile
+Brewfile.personal
+apt-packages.txt
+npm-packages.txt
+
+{{- if not .personal }}
+.latexmkrc
+{{- end }}
+{{- if ne .chezmoi.os "darwin" }}
+.config/ghostty
+.config/karabiner
+.config/rex
+.local/share/fish
+Library
+{{- end }}

@@ -1,0 +1,9 @@
+{{- if ne .chezmoi.os "windows" -}}
+#!/bin/bash
+# npm-packages.txt hash: {{ include "npm-packages.txt" | sha256sum }}
+set -euo pipefail
+export PATH="$HOME/.local/share/mise/shims:/opt/homebrew/bin:$PATH"
+
+cd "$HOME"
+xargs npm install -g < "$CHEZMOI_SOURCE_DIR/npm-packages.txt"
+{{- end }}

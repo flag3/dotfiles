@@ -1,0 +1,12 @@
+{{- /* Asked once per machine; the answers are kept in ~/.config/chezmoi/chezmoi.toml */ -}}
+{{- $name := promptStringOnce . "name" "Git user name" "flag3" -}}
+{{- $email := promptStringOnce . "email" "Git email address" "flag3833753@gmail.com" -}}
+{{- $githubUser := promptStringOnce . "githubUser" "GitHub username" "flag3" -}}
+{{- $personal := promptBoolOnce . "personal" "Personal machine (adds LaTeX, Lean, App Store apps and personal apps)" true -}}
+sourceDir = {{ .chezmoi.workingTree | quote }}
+
+[data]
+name = {{ $name | quote }}
+email = {{ $email | quote }}
+githubUser = {{ $githubUser | quote }}
+personal = {{ $personal }}

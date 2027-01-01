@@ -1,0 +1,15 @@
+{{- if ne .chezmoi.os "windows" -}}
+#!/bin/bash
+set -euo pipefail
+export PATH="/opt/homebrew/bin:$PATH"
+
+fish_path="$(command -v fish)"
+grep -qxF "$fish_path" /etc/shells || echo "$fish_path" | sudo tee -a /etc/shells >/dev/null
+{{- if eq .chezmoi.os "darwin" }}
+login_shell="$(dscl . -read "$HOME" UserShell | awk '{print $2}')"
+mkdir -p "$HOME/Library/Mobile Documents/com~apple~CloudDocs/fish"
+{{- else }}
+login_shell="$(getent passwd "$(id -un)" | cut -d: -f7)"
+{{- end }}
+[ "$login_shell" = "$fish_path" ] || sudo chsh -s "$fish_path" "$(id -un)"
+{{- end }}

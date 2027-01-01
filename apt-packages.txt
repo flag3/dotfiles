@@ -1,0 +1,17 @@
+build-essential
+fish
+git
+imagemagick
+libffi-dev
+libreadline-dev
+libssl-dev
+libyaml-dev
+mise
+skkdic
+texlive-full
+tig
+tmux
+unzip
+wget
+xdg-utils
+zlib1g-dev

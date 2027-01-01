@@ -1,0 +1,8 @@
+{{- if and (eq .chezmoi.os "darwin") .personal -}}
+#!/bin/bash
+set -euo pipefail
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/share/aquaproj-aqua/bin:/opt/homebrew/bin:$PATH"
+
+mas install 1388020431 # DevCleaner for Xcode
+mas install 1447043133 # Cursor Pro
+{{- end }}

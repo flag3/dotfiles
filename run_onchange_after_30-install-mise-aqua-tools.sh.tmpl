@@ -1,0 +1,13 @@
+{{- if ne .chezmoi.os "windows" -}}
+#!/bin/bash
+# mise hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+# aqua hash: {{ include "dot_config/aquaproj-aqua/aqua.yaml" | sha256sum }}
+set -euo pipefail
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/share/aquaproj-aqua/bin:/opt/homebrew/bin:$PATH"
+
+cd "$HOME"
+mise install
+
+cd "$HOME/.config/aquaproj-aqua"
+aqua i -l
+{{- end }}

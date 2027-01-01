@@ -1,0 +1,18 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# Brewfile hash: {{ include "Brewfile" | sha256sum }}
+{{- if .personal }}
+# Brewfile.personal hash: {{ include "Brewfile.personal" | sha256sum }}
+{{- end }}
+set -euo pipefail
+
+if [ ! -x /opt/homebrew/bin/brew ]; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+brew bundle --file="$CHEZMOI_SOURCE_DIR/Brewfile"
+{{- if .personal }}
+brew bundle --file="$CHEZMOI_SOURCE_DIR/Brewfile.personal"
+{{- end }}
+{{- end }}
